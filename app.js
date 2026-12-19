@@ -157,7 +157,7 @@ addEventListener('claude:export',e=>e.detail.setRows('#grid',filtered().map(p=>(
 
 let RV = [];
 const renderRv = ()=>{$('#rvList').innerHTML = RV.length ? RV.map(r=>`<div class="rv"><b aria-label="${r.r}/5">${'★'.repeat(r.r)}</b> <strong>${esc(r.n)}</strong>${r.p?` · <span class="muted">${esc(r.p)}</span>`:''}${r.d?` · <span class="muted">${esc(r.d)}</span>`:''}<p style="margin:6px 0 0">${esc(r.t)}</p></div>`).join('') : `<p class="muted">${t('rvNone')}</p>`};
-fetch('reviews.json').then(r=>r.ok?r.json():[]).then(d=>{RV=Array.isArray(d)?d:[];renderRv()}).catch(()=>renderRv());
+fetch('reviews.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(d=>{RV=Array.isArray(d)?d:[];renderRv()}).catch(()=>renderRv());
 $('#rvForm').onsubmit = e=>{
  e.preventDefault();
  const r=document.querySelector('input[name=rvR]:checked')?.value||5, txt=[t('rvMsg'),'',`${t('rvRate')}: ${'★'.repeat(+r)} (${r}/5)`,`${t('rvName')}: ${$('#rvN').value.trim()}`,$('#rvP').value.trim()?`${t('rvProd')}: ${$('#rvP').value.trim()}`:'',`${t('rvText')}: ${$('#rvT').value.trim()}`].filter(Boolean).join('\n');
@@ -169,7 +169,7 @@ const start = d=>{
  $('#lang').value=st.lang;$('#cur').value=st.cur;$('#q').value=st.q;
  Object.entries(st.form||{}).forEach(([k,v])=>{const el=$('#'+k);if(el)el.value=v});
  renderStatic();
- fetch('products.json').then(r=>r.json()).then(d=>{
+ fetch('products.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   P = d; P.forEach(p=>{byId[p.i]=p;p._s=(p.n+' '+p.d).toLowerCase()});
   for(const k in st.cart) if(!line(k)) delete st.cart[k];
   all();
