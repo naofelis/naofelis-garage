@@ -3,8 +3,8 @@ const SELLER_WA = '6282110233053';
 const CUR = {IDR:[1,'id-ID'],USD:[18420.78,'en-US'],EUR:[19650.14,'de-DE'],SGD:[14146.39,'en-SG'],MYR:[4401.94,'ms-MY'],JPY:[113.852,'ja-JP']}; // kurs pasar 19 Des 2026 (fawazahmed0/currency-api)
 const PER = 24;
 
-const CATS = {all:{id:'Semua',en:'All'},hw:{id:'Hot Wheels',en:'Hot Wheels'},mb:{id:'Matchbox',en:'Matchbox'},ot:{id:'Lainnya',en:'Other'},prem:{id:'Premium',en:'Premium'},th:{id:'Treasure Hunt',en:'Treasure Hunt'},loose:{id:'Loose',en:'Loose'}};
-const COND = {aman:{id:'Bubble aman',en:'Bubble intact',c:'good'},crack:{id:'Bubble crack',en:'Cracked bubble',c:'bad'},penyok:{id:'Bubble penyok',en:'Dented bubble',c:'bad'},loose:{id:'Loose',en:'Loose',c:''},segel:{id:'Segel',en:'Sealed',c:'good'}};
+const CATS = {all:{id:'Semua',en:'All'},hw:{id:'Hot Wheels',en:'Hot Wheels'},mb:{id:'Matchbox',en:'Matchbox'},ot:{id:'Lainnya',en:'Other'},prem:{id:'Premium',en:'Premium'},th:{id:'Treasure Hunt',en:'Treasure Hunt'}};
+const COND = {aman:{id:'Bubble aman',en:'Bubble intact',c:'good'},crack:{id:'Bubble crack',en:'Cracked bubble',c:'bad'},penyok:{id:'Bubble penyok',en:'Dented bubble',c:'bad'},segel:{id:'Segel',en:'Sealed',c:'good'}};
 const SORT = {new:{id:'Terbaru',en:'Newest'},lo:{id:'Termurah',en:'Lowest price'},hi:{id:'Termahal',en:'Highest price'},az:{id:'Nama A–Z',en:'Name A–Z'}};
 const STEPS = {
  id:[['Pilih model','Cari dan saring menurut merek, seri, atau kondisi. Harga tampil dalam mata uang Anda.'],['Isi alamat','Nama, kontak, dan alamat tujuan di negara mana pun.'],['Konfirmasi via WhatsApp','Kami cek stok dan ongkir sesuai tarif resmi kurir, lalu kirim total dan cara bayar.'],['Lacak paket','Nomor resi dikirim begitu paket berangkat.']],
