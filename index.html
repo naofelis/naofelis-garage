@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naofelis Garage</title>
+<meta name="claude:search" content="Toko online reseller mobil diecast skala 1:64 (Hot Wheels) untuk kolektor di Indonesia dan luar negeri. Pengunjung memilih bahasa dan mata uang, menyaring menurut seri (mainline, premium, treasure hunt, multipack), mengisi keranjang, memperkirakan ongkos kirim internasional, lalu mengirim pesanan lewat WhatsApp. Tampilan poster kuning dengan ilustrasi mobil balap di jalan yang melingkari bola dunia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141010);--ink:light-dark(#16110f,#f7f2f0);--mut:light-dark(#5a5250,#bdb3b0);
+--sun:light-dark(#d6111a,#a80d14);--sunInk:#ffffff;--red:light-dark(#d6111a,#ff4d55);--yel:#ffc20e;--yelInk:#16110f;
+--card:light-dark(#f6f4f3,#211a19);--line:light-dark(#e6e1df,#3a302e);--deep:#16110f;--btn:light-dark(#16110f,#ffffff);--btnInk:light-dark(#ffffff,#16110f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(36px,5.5vw,56px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:21px}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,select,input,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:44px;padding:10px 20px;border-radius:999px;border:2px solid var(--btn);background:var(--btn);color:var(--btnInk);font-weight:700}
+.btn.alt{background:transparent;color:inherit;border-color:currentColor}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.muted{color:var(--mut)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--sun);color:var(--sunInk);padding:10px max(5vw,16px);border-bottom:2px solid var(--deep)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.logo{font-family:"DM Serif Display",serif;font-size:26px;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:18px;font-weight:600}
+nav .links a{text-decoration:none}
+nav select{min-height:44px;border-radius:999px;border:2px solid var(--deep);background:#fff;color:#16110f;padding:0 12px}
+.cartbtn{position:relative}
+.cartbtn b{position:absolute;top:-6px;right:-6px;background:var(--yel);color:var(--yelInk);border-radius:999px;min-width:22px;height:22px;font-size:13px;display:grid;place-items:center;padding:0 5px}
+@media(max-width:760px){nav .links{display:none}}
+/* hero */
+.hero{background:var(--sun);color:var(--sunInk);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:end}
+.hero p{font-size:18px;max-width:34em}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 36px}
+.hero .btn.alt{color:var(--sunInk)}
+.hero .btn.red{background:var(--yel);border-color:var(--yel);color:var(--yelInk)}
+.hero svg{display:block;width:100%;height:auto}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+.strip{background:var(--deep);color:#ffffff;padding:18px max(5vw,16px)}
+.strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 28px}
+.strip div{display:flex;gap:10px;align-items:center}
+.strip svg{flex:none;width:28px;height:28px}
+/* shop */
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px}
+.tools input{flex:1 1 220px;min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 18px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{aspect-ratio:4/3;display:block}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .org{font-size:14px;color:var(--mut)}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:10px}
+.price{font-weight:700;font-size:19px}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px;margin-top:24px}
+.step{border-top:4px solid var(--ink);padding-top:14px}
+.step strong{font-family:"DM Serif Display",serif;font-size:44px;color:var(--red);display:block;line-height:1}
+/* shipping */
+.ship{background:var(--card)}
+.ship .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px}
+@media(max-width:820px){.ship .wrap{grid-template-columns:1fr}}
+.kur{display:grid;gap:14px}.kur>div{background:var(--bg);border-radius:16px;padding:16px 20px}.kur h3{margin:0 0 4px}.kur p{margin:0 0 6px}.kur a{font-weight:700;color:var(--red)}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:12px;align-items:center}
+.bar span.t{height:22px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar span.t i{display:block;height:100%;background:var(--yel)}
+.bar.on span.t i{background:var(--red)}
+.bar.on{font-weight:700}
+label{font-weight:600;display:block;margin:12px 0 6px}
+.field{width:100%;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px}
+.big{font-family:"DM Serif Display",serif;font-size:clamp(34px,5vw,48px);line-height:1;color:var(--red);margin:14px 0 4px}
+/* faq/about */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+details{border-bottom:2px solid var(--line);padding:14px 0}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+footer{background:var(--deep);color:#eeeeee}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+/* drawer */
+.shade{position:fixed;inset:0;background:#0008;z-index:40;display:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:41;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;border-left:2px solid var(--deep)}
+body.open .drawer{transform:none}body.open .shade{display:block}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--sun);color:var(--sunInk)}
+.dbody{overflow:auto;padding:16px 20px;flex:1}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.item svg{width:56px;height:42px;border-radius:8px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700}
+.sum{display:flex;justify-content:space-between;padding:4px 0}
+.sum.tot{font-weight:700;font-size:19px;border-top:2px solid var(--ink);margin-top:6px;padding-top:10px}
+.done{background:var(--card);border-radius:14px;padding:16px;margin-top:16px;display:none}
+.done pre{white-space:pre-wrap;font:14px/1.5 "Plus Jakarta Sans",sans-serif;background:var(--bg);padding:12px;border-radius:10px;max-height:220px;overflow:auto}
+.done .acts{display:flex;flex-wrap:wrap;gap:10px}
+.done a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--deep);color:#ffffff;padding:12px 20px;border-radius:999px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.card button.open{all:unset;cursor:pointer;display:block}
+.card button.open:focus-visible{outline:3px solid var(--red)}
+.card .pic{width:100%;aspect-ratio:1;object-fit:cover;background:var(--line);display:block}
+.card h3{font-size:17px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card s{font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--line);color:var(--ink)}
+.tag.bad{background:var(--red);color:#fff}
+.tag.good{background:var(--yel);color:var(--yelInk)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:28px}
+select.chip{background:var(--bg)}
+.modal{position:fixed;inset:0;z-index:45;background:#000a;display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{position:relative;background:var(--bg);border-radius:20px;width:min(980px,100%);max-height:calc(100% - 8px);overflow:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+@media(max-width:760px){.mbox{grid-template-columns:1fr}}
+.mclose{position:absolute;top:10px;right:10px;z-index:2;background:var(--bg)}
+.gal{position:relative;background:var(--line)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;aspect-ratio:1}
+.track img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:start;background:#fff}
+.gal .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:999px;border:0;background:#000a;color:#fff;font-size:26px;line-height:1}
+.gal .prev{left:8px}.gal .next{right:8px}
+.dots{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#fff;font-weight:700;text-shadow:0 1px 3px #000}
+.minfo{padding:24px 22px}
+.minfo h3{margin:6px 0 10px;font-size:24px}
+.promo{background:var(--red);color:#fff;border-radius:14px;padding:12px 18px;margin:0 0 4px}
+.mpromo{background:var(--yel);color:var(--yelInk);border-radius:12px;padding:10px 14px;font-weight:600;margin:4px 0 12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav>
+ <div class="wrap">
+  <a class="logo" href="#top">Naofelis Garage</a>
+  <div class="links"><a href="#shop" data-i="nShop">Produk</a><a href="#how" data-i="nHow">Cara belanja</a><a href="#ship" data-i="nShip">Pengiriman</a><a href="#faq">FAQ</a></div>
+  <select id="lang" aria-label="Bahasa / Language"><option value="id">ID</option><option value="en">EN</option></select>
+  <select id="cur" aria-label="Mata uang / Currency"></select>
+  <button class="btn cartbtn" id="openCart"><span data-i="cart">Keranjang</span><b id="count">0</b></button>
+ </div>
+</nav>
+
+<header class="band hero" id="top">
+ <div class="wrap">
+  <div>
+   <h1 data-i="hTitle">Diecast Hot Wheels untuk kolektor, dikirim ke seluruh dunia</h1>
+   <p data-i="hSub">Mainline, premium, sampai treasure hunt. Foto asli setiap unit, harga tampil dalam mata uang Anda, ongkir sesuai tarif resmi kurir, pesanan dikonfirmasi lewat WhatsApp.</p>
+   <div class="cta"><a class="btn red" href="#shop" data-i="hBtn" style="text-decoration:none;display:inline-flex;align-items:center">Belanja sekarang</a><a class="btn alt" href="#ship" data-i="hBtn2" style="text-decoration:none;display:inline-flex;align-items:center">Info pengiriman</a></div>
+  </div>
+  <svg viewBox="0 0 640 420" role="img" aria-label="Mobil balap diecast melaju di jalan yang melingkari bola dunia">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient>
+    <linearGradient id="globe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a7fb8"/><stop offset="1" stop-color="#0d3446"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d5e"/><stop offset="1" stop-color="#b3132b"/></linearGradient>
+    <clipPath id="clip"><rect x="0" y="0" width="640" height="420" rx="28"/></clipPath>
+   </defs>
+   <g clip-path="url(#clip)">
+    <rect width="640" height="420" fill="url(#sky)"/>
+    <circle cx="420" cy="250" r="190" fill="url(#globe)"/>
+    <g fill="#3fa36b" opacity=".85"><path d="M300 170c30-30 80-26 96 4 10 20-14 34-34 30-18 26-50 30-62 6-10-14-10-28 0-40z"/><path d="M450 130c40-6 90 16 96 50 4 26-30 30-46 18-22 18-56 6-58-20-2-20-6-40 8-48z"/><path d="M380 300c30-8 60 10 58 34-2 22-34 34-56 22-20-12-24-48-2-56z"/><path d="M520 300c26 0 44 18 38 36-8 20-40 18-48 0-6-14-4-34 10-36z"/></g>
+    <g fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"><ellipse cx="420" cy="250" rx="190" ry="60"/><ellipse cx="420" cy="250" rx="80" ry="190"/><path d="M230 250h380"/></g>
+    <path d="M-20 360 C120 300 240 330 340 300 S560 210 680 150" stroke="#1a1410" stroke-width="64" fill="none"/>
+    <path d="M-20 360 C120 300 240 330 340 300 S560 210 680 150" stroke="#fff1b8" stroke-width="4" stroke-dasharray="24 20" fill="none"/>
+    <g transform="translate(150 238) rotate(-10)">
+     <ellipse cx="110" cy="76" rx="110" ry="9" fill="#000" opacity=".35"/>
+     <path d="M8 58 C10 40 30 34 60 32 L92 10 C110 2 150 2 168 12 L196 32 C214 34 226 42 228 58 L228 66 H8Z" fill="url(#body)"/>
+     <path d="M98 16 C112 10 146 10 160 16 L178 32 H84Z" fill="#9fd8f5"/>
+     <path d="M128 12 V32" stroke="#b3132b" stroke-width="4"/>
+     <path d="M20 50 H220" stroke="#fff1b8" stroke-width="5"/>
+     <circle cx="56" cy="66" r="17" fill="#1a1410"/><circle cx="56" cy="66" r="7" fill="#c9ccd1"/>
+     <circle cx="182" cy="66" r="17" fill="#1a1410"/><circle cx="182" cy="66" r="7" fill="#c9ccd1"/>
+     <path d="M-40 40 h30 M-56 54 h40 M-30 66 h20" stroke="#1a1410" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(60 60)"><path d="M0 0 V120" stroke="#1a1410" stroke-width="5"/><g fill="#1a1410"><rect x="2" y="0" width="16" height="12"/><rect x="34" y="0" width="16" height="12"/><rect x="18" y="12" width="16" height="12"/><rect x="50" y="12" width="16" height="12"/><rect x="2" y="24" width="16" height="12"/><rect x="34" y="24" width="16" height="12"/></g><path d="M2 0h64v36H2z" fill="none" stroke="#1a1410" stroke-width="2"/></g>
+    <text x="440" y="70" font-family="Plus Jakarta Sans,sans-serif" font-size="15" font-weight="700" fill="#1a1410">1:64</text>
+    <text x="120" y="400" font-family="Plus Jakarta Sans,sans-serif" font-size="15" font-weight="700" fill="#ffffff">Depok</text>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<section class="strip" aria-label="Keunggulan">
+ <div class="wrap">
+  <div><svg viewBox="0 0 28 28" fill="none" stroke="#ffc20e" stroke-width="2.4"><circle cx="14" cy="14" r="11"/><path d="M3 14h22M14 3c4 4 4 18 0 22M14 3c-4 4-4 18 0 22"/></svg><span data-i="f1">Kirim ke luar negeri</span></div>
+  <div><svg viewBox="0 0 28 28" fill="none" stroke="#ffc20e" stroke-width="2.4"><rect x="3" y="7" width="22" height="15" rx="3"/><path d="M3 12h22"/></svg><span data-i="f2">Harga dalam 6 mata uang</span></div>
+  <div><svg viewBox="0 0 28 28" fill="none" stroke="#ffc20e" stroke-width="2.4"><path d="M5 22l2-5a9 9 0 1 1 4 3z"/></svg><span data-i="f3">Konfirmasi via WhatsApp</span></div>
+  <div><svg viewBox="0 0 28 28" fill="none" stroke="#ffc20e" stroke-width="2.4"><path d="M14 3c5 4 9 4 9 4v7c0 6-9 11-9 11S5 20 5 14V7s4 0 9-4z"/></svg><span data-i="f4">Dikemas kardus dan bubble wrap</span></div>
+ </div>
+</section>
+
+<section class="band" id="shop">
+ <div class="wrap">
+  <h2 data-i="sTitle">Koleksi siap kirim</h2>
+  <p class="muted" id="sNote"></p>
+  <p class="promo"><strong data-i="promoT">Promo:</strong> <span data-i="promo">Beli 5 Hot Wheels apapun, gratis 1 Hot Wheels random. Berlaku untuk semua produk.</span></p>
+  <div class="tools">
+   <input id="q" type="search" placeholder="Cari model atau seri…" aria-label="Cari produk">
+   <select id="sort" class="chip" aria-label="Urutkan"></select>
+   <select id="cond" class="chip" aria-label="Kondisi"></select>
+  </div>
+  <div id="cats" style="display:flex;flex-wrap:wrap;gap:8px;margin:-12px 0 22px"></div>
+  <div class="grid" id="grid"><p class="empty" id="loading">Memuat produk…</p></div>
+  <div class="pager" id="pager"></div>
+ </div>
+</section>
+
+<section class="band" id="how" style="padding-top:0">
+ <div class="wrap">
+  <h2 data-i="hwTitle">Belanja dari negara mana pun, empat langkah</h2>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="band ship" id="ship">
+ <div class="wrap">
+  <div>
+   <h2 data-i="shTitle">Ongkir dihitung dari tarif resmi kurir</h2>
+   <p data-i="shSub">Paket dikirim dari Depok. Setelah Anda membuat pesanan, kami cek ongkir sesuai tarif resmi kurir ke alamat Anda dan mengirimkan totalnya lewat WhatsApp. Anda baru membayar setelah setuju.</p>
+   <p class="muted" data-i="shNote">Kami tidak menambahkan biaya apa pun di atas tarif kurir.</p>
+  </div>
+  <div class="kur">
+   <div><h3>JNE</h3><p class="muted" data-i="kJne">Untuk tujuan di seluruh Indonesia. Cek tarif sendiri dari Depok di situs resmi JNE.</p><a href="https://www.jne.co.id" target="_blank" rel="noopener">jne.co.id</a></div>
+   <div><h3>J&amp;T Express</h3><p class="muted" data-i="kJnt">Untuk tujuan di seluruh Indonesia. Cek tarif sendiri dari Depok di situs resmi J&amp;T.</p><a href="https://jet.co.id" target="_blank" rel="noopener">jet.co.id</a></div>
+   <div><h3 data-i="kIntT">Luar negeri</h3><p class="muted" data-i="kInt">Ongkir internasional dihitung per pesanan sesuai negara tujuan dan berat paket, lalu dikonfirmasi lewat WhatsApp.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap two">
+  <div>
+   <h2 data-i="abTitle">Dari garasi kolektor, untuk kolektor</h2>
+   <p data-i="ab1">Setiap produk menampilkan foto unit asli yang akan Anda terima, jadi Anda bisa menilai sendiri kondisi kartu dan mobilnya. Paket dikemas dengan kardus dan bubble wrap, lalu dikirim dengan nomor resi.</p>
+   <p data-i="ab2">Mencari model tertentu yang belum ada di daftar? Kirim nama model atau foto lewat WhatsApp, kami bantu carikan.</p>
+  </div>
+  <div id="faqs"></div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <div><strong style="font-family:'DM Serif Display',serif;font-size:24px">Naofelis Garage</strong><br><span data-i="ft">Diecast 1:64 untuk kolektor di seluruh dunia.</span><br><span data-i="tm" style="font-size:14px">Hot Wheels dan Matchbox adalah merek dagang Mattel, Inc. Naofelis Garage adalah penjual independen dan tidak berafiliasi dengan Mattel.</span></div>
+  <div><span data-i="ftPay">Pembayaran: transfer bank, PayPal, atau kartu (diatur setelah konfirmasi).</span><br><span data-i="ftRate">Pembayaran dalam Rupiah. Mata uang lain memakai kurs pasar 19 Desember 2026, sebagai acuan.</span><br>WhatsApp: <a href="https://wa.me/6282110233053" target="_blank" rel="noopener">+62 821-1023-3053</a></div>
+ </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName" hidden>
+ <div class="mbox">
+  <button class="btn alt mclose" id="mClose" data-i="close">Tutup</button>
+  <div class="gal"><div class="track" id="track"></div><button class="nav prev" id="gPrev" aria-label="Foto sebelumnya">‹</button><button class="nav next" id="gNext" aria-label="Foto berikutnya">›</button><div class="dots" id="dots"></div></div>
+  <div class="minfo">
+   <span class="org" id="mTags"></span>
+   <h3 id="mName"></h3>
+   <div><span class="price" id="mPrice"></span> <s class="muted" id="mOld"></s></div>
+   <div id="mVarW"><label for="mVar" data-i="variant">Pilih variasi</label><select id="mVar" class="field"></select></div>
+   <div class="muted" id="mStock"></div>
+   <div class="mpromo" data-i="promo">Beli 5 Hot Wheels apapun, gratis 1 Hot Wheels random. Berlaku untuk semua produk.</div>
+   <button class="btn red" id="mAdd" style="width:100%;margin:12px 0" data-i="add">Tambah</button>
+   <h3 style="font-size:18px" data-i="condT">Kondisi &amp; keterangan</h3>
+   <p id="mDesc" style="white-space:pre-line"></p>
+  </div>
+ </div>
+</div>
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Keranjang">
+ <div class="dhead"><h3 style="margin:0" data-i="cart">Keranjang</h3><button class="btn alt" id="closeCart" style="color:var(--sunInk)" data-i="close">Tutup</button></div>
+ <div class="dbody">
+  <div id="items"></div>
+  <div id="totals"></div>
+  <form id="co" autocomplete="on">
+   <h3 style="margin-top:20px" data-i="coTitle">Data pengiriman</h3>
+   <label for="nm" data-i="nm">Nama lengkap</label><input id="nm" class="field" required>
+   <label for="ct" data-i="ct">Kontak (WhatsApp atau email)</label><input id="ct" class="field" required>
+   <label for="ad" data-i="ad">Alamat lengkap</label><textarea id="ad" class="field" rows="3" required></textarea>
+   <label for="kurir" data-i="kurL">Kurir</label><select id="kurir" class="field"><option value="JNE">JNE</option><option value="J&amp;T">J&amp;T Express</option><option value="INT" data-i="kIntO">Kurir internasional (luar negeri)</option></select>
+   <label for="nt" data-i="nt">Catatan (opsional)</label><input id="nt" class="field">
+   <button class="btn red" style="width:100%;margin-top:16px" data-i="order">Buat pesanan</button>
+  </form>
+  <div class="done" id="done">
+   <h3 data-i="dnTitle">Pesanan siap dikirim</h3>
+   <p class="muted" data-i="dnSub">Kirim ringkasan ini ke kami lewat WhatsApp, atau salin dan kirim lewat email.</p>
+   <pre id="sumTxt"></pre>
+   <div class="acts"><a class="btn red" id="wa" href="#" target="_blank" rel="noopener" data-i="wa">Buka WhatsApp</a><button class="btn alt" id="copy" type="button" data-i="copy">Salin</button></div>
+   <p class="muted" style="font-size:14px">WhatsApp: +62 821-1023-3053</p>
+  </div>
+ </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
