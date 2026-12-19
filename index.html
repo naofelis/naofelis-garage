@@ -134,6 +134,13 @@ select.chip{background:var(--bg)}
 .minfo h3{margin:6px 0 10px;font-size:24px}
 .promo{background:var(--red);color:#fff;border-radius:14px;padding:12px 18px;margin:0 0 4px}
 .mpromo{background:var(--yel);color:var(--yelInk);border-radius:12px;padding:10px 14px;font-weight:600;margin:4px 0 12px}
+.rvbox{background:var(--card);border-radius:18px;padding:22px}
+.stars{border:0;padding:0;margin:8px 0 0;display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{font-size:34px;line-height:1;color:var(--line);cursor:pointer;margin:0;min-width:44px;min-height:44px;display:grid;place-items:center}
+.stars input:checked~label,.stars label:hover,.stars label:hover~label{color:var(--yel)}
+.stars input:focus-visible+label{outline:3px solid var(--red)}
+.rv{border-top:2px solid var(--line);padding:14px 0}.rv b{color:var(--yel);letter-spacing:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -141,7 +148,7 @@ select.chip{background:var(--bg)}
 <nav>
  <div class="wrap">
   <a class="logo" href="#top">Naofelis Garage</a>
-  <div class="links"><a href="#shop" data-i="nShop">Produk</a><a href="#how" data-i="nHow">Cara belanja</a><a href="#ship" data-i="nShip">Pengiriman</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#shop" data-i="nShop">Produk</a><a href="#how" data-i="nHow">Cara belanja</a><a href="#ship" data-i="nShip">Pengiriman</a><a href="#ulasan" data-i="nRev">Ulasan</a><a href="#faq">FAQ</a></div>
   <select id="lang" aria-label="Bahasa / Language"><option value="id">ID</option><option value="en">EN</option></select>
   <select id="cur" aria-label="Mata uang / Currency"></select>
   <button class="btn cartbtn" id="openCart"><span data-i="cart">Keranjang</span><b id="count">0</b></button>
@@ -231,6 +238,30 @@ select.chip{background:var(--bg)}
    <div><h3>J&amp;T Express</h3><p class="muted" data-i="kJnt">Untuk tujuan di seluruh Indonesia. Cek tarif sendiri dari Depok di situs resmi J&amp;T.</p><a href="https://jet.co.id" target="_blank" rel="noopener">jet.co.id</a></div>
    <div><h3 data-i="kIntT">Luar negeri</h3><p class="muted" data-i="kInt">Ongkir internasional dihitung per pesanan sesuai negara tujuan dan berat paket, lalu dikonfirmasi lewat WhatsApp.</p></div>
   </div>
+ </div>
+</section>
+
+<section class="band" id="ulasan">
+ <div class="wrap two">
+  <div>
+   <h2 data-i="rvTitle">Ulasan pembeli</h2>
+   <p data-i="rvSub">Kami juga berjualan di Shopee. Baca penilaian asli dari pembeli di halaman toko kami.</p>
+   <a class="btn red" href="https://shopee.co.id/chemical_store" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center" data-i="rvShopee">Lihat penilaian di Shopee</a>
+   <h3 style="margin-top:28px" data-i="rvWeb">Dari pembeli website</h3>
+   <div id="rvList"></div>
+  </div>
+  <form id="rvForm" class="rvbox">
+   <h3 data-i="rvFormT">Tulis ulasan</h3>
+   <p class="muted" data-i="rvFormSub">Sudah menerima pesanan dari website? Ulasan dikirim ke kami lewat WhatsApp dan tampil di sini setelah kami cek.</p>
+   <p id="rvRL" style="font-weight:600;margin:12px 0 0" data-i="rvRate">Penilaian</p><fieldset class="stars" aria-labelledby="rvRL">
+    <input type="radio" name="rvR" id="rv5" value="5" checked><label for="rv5" title="5">★</label><input type="radio" name="rvR" id="rv4" value="4"><label for="rv4" title="4">★</label><input type="radio" name="rvR" id="rv3" value="3"><label for="rv3" title="3">★</label><input type="radio" name="rvR" id="rv2" value="2"><label for="rv2" title="2">★</label><input type="radio" name="rvR" id="rv1" value="1"><label for="rv1" title="1">★</label>
+   </fieldset>
+   <label for="rvN" data-i="rvName">Nama (boleh inisial)</label><input id="rvN" class="field" required maxlength="40">
+   <label for="rvP" data-i="rvProd">Produk yang dibeli</label><input id="rvP" class="field" maxlength="80">
+   <label for="rvT" data-i="rvText">Ulasan</label><textarea id="rvT" class="field" rows="4" required maxlength="600"></textarea>
+   <button class="btn" style="width:100%;margin-top:14px" data-i="rvSend">Kirim lewat WhatsApp</button>
+   <p id="rvDone" class="muted" hidden><a id="rvWa" href="#" target="_blank" rel="noopener" data-i="rvOpen">Buka WhatsApp untuk mengirim ulasan</a></p>
+  </form>
  </div>
 </section>
 
